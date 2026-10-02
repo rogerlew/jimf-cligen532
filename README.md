@@ -62,6 +62,30 @@ When these updates are combined, the program will be available from the CLIGEN w
   scientific models (including openWEPP) that normalize/interpret CLIGEN
   families by minor-version contract.
 
+## Random-seed behavior
+
+CLIGEN's `-rN` option advances the built-in random-number streams by `N`
+values; it does not replace them with a conventional scalar seed. Random
+numbers are used in both stochastic generation and observed-input mode, though
+observed precipitation and temperatures are retained when present.
+
+See [Random-number seed behavior](docs/random-seed-behavior.md) for the exact
+stream mapping, observed-mode behavior, missing-data handling, and known
+`k10`/`-r-1` caveats.
+
+Multi-session investigations and reproducibility-affecting changes are governed
+through [`docs/work-packages/`](docs/work-packages/). The active `k10` seed
+contract investigation is scoped in
+[`20261002-k10-seed-stream-contract`](docs/work-packages/20261002-k10-seed-stream-contract/package.md).
+
+## Rust successor
+
+[`cligen-rs`](https://github.com/rogerlew/cligen-rs/) is the in-development Rust
+replacement for this legacy Fortran implementation. This repository remains the
+behavioral reference for CLIGEN 5.32.x compatibility while the replacement is
+developed. Reproducibility contracts and confirmed defect semantics should be
+documented explicitly in both projects rather than inferred from output alone.
+
 ## Repo contains:
 
 - Prebuilt Windows Executable `cligen532.exe` (v 5.321)

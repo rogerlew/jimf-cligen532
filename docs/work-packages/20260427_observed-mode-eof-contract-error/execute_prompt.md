@@ -4,8 +4,8 @@ You are working in `/workdir/jimf-cligen532`.
 
 Resolve the CLIGEN532 observed-mode EOF contract error documented in:
 
-- `docs/20260427_observed-mode-eof-contract-error/README.md`
-- `docs/20260427_observed-mode-eof-contract-error/reproduction.md`
+- `docs/work-packages/20260427_observed-mode-eof-contract-error/README.md`
+- `docs/work-packages/20260427_observed-mode-eof-contract-error/reproduction.md`
 
 ## Goal
 
@@ -46,7 +46,7 @@ Fortran runtime error: Sequential READ or WRITE not allowed after EOF marker
 ## Required Work
 
 1. Reproduce the current failure using the commands in
-   `docs/20260427_observed-mode-eof-contract-error/reproduction.md`.
+   `docs/work-packages/20260427_observed-mode-eof-contract-error/reproduction.md`.
 2. Inspect `cligen532/cligen.f` around `day_gen` and the yearly generation loop.
 3. Patch the EOF handling so a valid observed-mode PRN exits cleanly after the
    final generated day.
