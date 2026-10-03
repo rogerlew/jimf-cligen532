@@ -91,3 +91,7 @@ documented explicitly in both projects rather than inferred from output alone.
 - Prebuilt Windows Executable `cligen532.exe` (v 5.321)
 - Prebuilt Linux Executable `cligen532` (v 5.323)
 - Prebuilt Apple Silicon Executable `cligen532.arm64.mac` (v 5.321)
+
+Release binaries can be built with adjacent cryptographic provenance sidecars.
+See [Binary release provenance](docs/binary-release-provenance.md) for the
+automated build, verification, and optional signing workflow.

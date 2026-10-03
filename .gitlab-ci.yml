@@ -6,13 +6,17 @@ build_linux_cligen:
   tags:
     - forest-linux-shell-fortran
   script:
-    - cd cligen532
-    - make clean
-    - make all
+    - >-
+      RELEASE_LABEL="${CI_COMMIT_TAG:-${CI_COMMIT_SHA}}"
+      OPT_OUTPUT_DIR="${CI_PROJECT_DIR}/build/linux/gfortran"
+      BACKTRACE_OUTPUT_DIR="${CI_PROJECT_DIR}/build/linux/gfortran_debug"
+      tools/build_cligen_release.sh
   artifacts:
     paths:
-      - cligen532/cligen532
-      - cligen532/cligen532_backtrace
+      - build/linux/gfortran/cligen532
+      - build/linux/gfortran/cligen532.json
+      - build/linux/gfortran_debug/cligen532_backtrace
+      - build/linux/gfortran_debug/cligen532_backtrace.json
     expire_in: 1 week
 
 
@@ -33,6 +37,3 @@ build_linux_windows:
       - cligen532/cligen532
       - cligen532/cligen532_backtrace
     expire_in: 1 week
-
-
-    

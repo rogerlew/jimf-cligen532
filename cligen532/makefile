@@ -26,14 +26,17 @@ FFLAGS_BACKTRACE = -c -g -O0
 #   -g Debuggable, accurate stacktraces
 #   -O0: No optimiation
 
+LDFLAGS_OPT =
+LDFLAGS_BACKTRACE = -g -fbacktrace
+
 # Targets
 all: cligen532 cligen532_backtrace
 
 cligen532: $(OBJS_OPT)
-	$(LINKER) $(OBJS_OPT) -o cligen532
+	$(LINKER) $(LDFLAGS_OPT) $(OBJS_OPT) -o cligen532
 
 cligen532_backtrace: $(OBJS_BACKTRACE)
-	$(LINKER) -g -fbacktrace $(OBJS_BACKTRACE) -o cligen532_backtrace
+	$(LINKER) $(LDFLAGS_BACKTRACE) $(OBJS_BACKTRACE) -o cligen532_backtrace
 
 # Compile rules
 %.o: %.f
@@ -46,4 +49,3 @@ cligen532_backtrace: $(OBJS_BACKTRACE)
 clean:
 	rm -f $(OBJS_OPT) $(OBJS_BACKTRACE)
 	rm -f cligen532 cligen532_backtrace
-
