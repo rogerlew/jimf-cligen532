@@ -1,7 +1,7 @@
 # CLIGEN `k10` Seed-Stream Contract
 
 - **Package ID:** `20261002-k10-seed-stream-contract`
-- **Status:** Ready for execution
+- **Status:** Completed 2026-10-03
 - **Created:** 2026-10-02
 - **Target environment:** Forest Linux development machine
 - **Repository path on Forest:** `/workdir/jimf-cligen532`
@@ -107,22 +107,22 @@ Compare parsed fields rather than relying only on whole-file hashes:
 
 ## Acceptance criteria
 
-- [ ] Baseline evidence confirms or falsifies each hypothesis above.
-- [ ] The 5.32 source history establishes why observed mode draws directly from
+- [x] Baseline evidence confirms or falsifies each hypothesis above.
+- [x] The 5.32 source history establishes why observed mode draws directly from
       `k10`.
-- [ ] A regression test fails against the current positive-`-rN` omission and
+- [x] A regression test fails against the current positive-`-rN` omission and
       passes with the candidate correction.
-- [ ] No-option and `-r0` outputs remain byte-identical before and after.
-- [ ] Each positive `-rN` case is repeatable across duplicate invocations.
-- [ ] In complete observed mode, positive `-rN` values select different
+- [x] No-option and `-r0` outputs remain byte-identical before and after.
+- [x] Each positive `-rN` case is repeatable across duplicate invocations.
+- [x] In complete observed mode, positive `-rN` values select different
       time-to-peak sequences after the correction.
-- [ ] Observed precipitation and supplied temperatures remain unchanged.
-- [ ] Time-to-peak samples remain consistent with the station `timpkd`
+- [x] Observed precipitation and supplied temperatures remain unchanged.
+- [x] Time-to-peak samples remain consistent with the station `timpkd`
       distribution at a documented tolerance and sample size.
-- [ ] Optimized and backtrace builds agree semantically and exit successfully.
-- [ ] Documentation states that correcting `k10` changes historical outputs for
+- [x] Optimized and backtrace builds agree semantically and exit successfully.
+- [x] Documentation states that correcting `k10` changes historical outputs for
       positive `-rN` invocations.
-- [ ] No release, downstream vendoring, or deployment occurs under this package.
+- [x] No release, downstream vendoring, or deployment occurs under this package.
 
 ## Stop conditions
 
@@ -144,6 +144,20 @@ hashes, parsers, and concise field-difference tables are sufficient. The final
 handoff must state the tested Git revision, compiler identity, exact commands,
 fixture identities, field-level results, compatibility conclusion, and whether
 a separately reviewed release/downstream update is recommended.
+
+## Outcome
+
+Execution confirmed the four hypotheses and no stop condition occurred. The
+positive stream-advance loop now advances `k10`; focused regression coverage
+and a semantic CLI comparison tool were added. Default and `-r0` output remain
+byte-compatible, positive advances are deterministic, both supported builds
+agree, and a 36,525-event check passes the station `timpkd` distribution
+tolerance. See [`validation.md`](validation.md) and [`artifacts/`](artifacts/)
+for the complete evidence.
+
+A separately reviewed versioned release and downstream WEPPpy update are
+recommended but were not performed. The same all-stream positive-advance
+contract is recommended for `cligen-rs`.
 
 ## References
 

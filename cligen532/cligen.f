@@ -733,6 +733,8 @@ c -------- use specified seed value (to discard the designated number of RN's)
                 fx=randn(k7)
                 fx=randn(k8)
                 fx=randn(k9)
+c -------- Advance all ten active RNG streams as one -rN realization.
+                fx=randn(k10)
  3            continue
             endif
 c

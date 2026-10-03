@@ -13,7 +13,7 @@ makes otherwise identical runs reproducible by default.
 
 Despite being described as a random seed in the command-line help, `-rN` does
 not assign `N` to those states. For a positive `N`, argument parsing calls
-`randn` `N` times on each stream from `k1` through `k9`, discarding the
+`randn` `N` times on each stream from `k1` through `k10`, discarding the
 results before climate generation begins. Thus, `N` is a stream-advance or
 warm-up count.
 
@@ -21,13 +21,17 @@ Consequences:
 
 - The same binary, inputs, options, and `-rN` value produce a reproducible
   sequence.
-- Different positive values of `N` select different positions in streams
-  `k1` through `k9`.
+- Different positive values of `N` select different positions in all ten
+  streams.
 - `-r0` leaves all compiled-in states unchanged.
-- `k10` is not advanced by `-rN`.
 - The system-clock implementation for `-r-1` is commented out. In this
   version, `-r-1` therefore leaves the compiled-in states unchanged rather
   than producing nondeterministic seeds.
+
+Advancing `k10` corrects an omission inherited from releases through CLIGEN
+5.323. Historical outputs from positive `-rN` invocations can therefore have
+different time-to-peak values. Runs without `-r`, and runs with `-r0`, retain
+the compiled-in states and remain byte-compatible with the earlier behavior.
 
 ## Random streams
 
@@ -57,9 +61,10 @@ temperature, solar radiation, wind, dew point, and within-storm properties.
 Changing a positive `-rN` value can therefore change nearly every part of the
 generated climate.
 
-Because `-rN` does not advance `k10`, it does not directly offset the
-time-to-peak stream. It can nevertheless change which days are wet and
-therefore when time-to-peak values are consumed and emitted.
+Positive `-rN` values directly offset the time-to-peak stream as well as the
+streams that determine wet days and other generated fields. Consequently,
+both the selected `k10` sequence and the days on which its values are emitted
+can differ.
 
 ## Observed-input mode
 
@@ -87,13 +92,13 @@ temperature is marked missing, it enables temperature simulation for that row,
 which generates both maximum and minimum temperature. The random streams
 therefore affect these replacements as well.
 
-### Observed time-to-peak exception
+### Observed time-to-peak behavior
 
 In type 6, `timepk` obtains a new random value directly from `k10` for each
-precipitation event. Since the `-rN` argument-processing loop advances only
-`k1` through `k9`, changing `N` does not directly change this initial `k10`
-sequence. Observed time to peak is stochastic and reproducible, but it is not
-offset by `-rN` in CLIGEN 5.323.
+precipitation event. Positive `-rN` values now advance `k10` with the other
+active streams, so different values select different, deterministic observed
+time-to-peak sequences. This preserves the intentional CLIGEN 5.32 direct
+sampling correction while making the stream-advance contract complete.
 
 ## Source landmarks
 

@@ -74,8 +74,8 @@ stream mapping, observed-mode behavior, missing-data handling, and known
 `k10`/`-r-1` caveats.
 
 Multi-session investigations and reproducibility-affecting changes are governed
-through [`docs/work-packages/`](docs/work-packages/). The active `k10` seed
-contract investigation is scoped in
+through [`docs/work-packages/`](docs/work-packages/). The completed `k10` seed
+contract investigation is recorded in
 [`20261002-k10-seed-stream-contract`](docs/work-packages/20261002-k10-seed-stream-contract/package.md).
 
 ## Rust successor

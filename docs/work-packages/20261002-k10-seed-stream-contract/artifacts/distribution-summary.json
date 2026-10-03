@@ -1,0 +1,16 @@
+{
+  "event_count_per_case": 36525,
+  "method": "maximum empirical CDF deviation, adjusted for CLI rounding to 0.01",
+  "tolerance": {
+    "method": "two-sided Dvoretzky-Kiefer-Wolfowitz bound",
+    "alpha": 0.001,
+    "maximum_allowed_deviation": 0.010200523707577866
+  },
+  "maximum_cdf_deviation": {
+    "baseline_default": 0.002896068204124469,
+    "baseline_r12345": 0.002896068204124469,
+    "candidate_default": 0.002896068204124469,
+    "candidate_r12345": 0.002447886827177448
+  },
+  "all_cases_pass": true
+}
